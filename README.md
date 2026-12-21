@@ -1,46 +1,51 @@
-# StockOS — Front-end v2
+# StockOS 📦
 
-Front-end de apresentação do StockOS com tema escuro, destaques verde-lima e roxo, menu lateral, tabela com barras de quantidade e filtros à direita. A tela inicial é Estoque; análises e previsões ficam no menu Inteligência. Utiliza HTML, CSS e JavaScript sem framework ou dependências de execução externas. As fontes web são opcionais, com alternativas do sistema.
+**Controle simples no balcão, estoque sempre em dia.**
 
-## Abrir a aplicação
+O StockOS é uma interface web de gestão e inteligência de estoque feita para ajudar pequenos e médios comércios a controlar produtos, registrar vendas rápidas e planejar reposições com clareza.
 
-Requer Node.js 20 ou superior. Na pasta deste projeto:
+## O problema
+
+Sem visão clara do saldo, do giro e do prazo dos fornecedores, o comerciante descobre que um item acabou só quando o cliente pede — ou imobiliza dinheiro comprando o que não gira.
+
+- Acompanha **50 produtos** na base de demonstração, com **180 dias** de histórico por item e **7 dias** de projeção diária de saldo.
+- Reúne no mesmo lugar o balcão (**Saída rápida**), o controle diário (**Estoque**, **Fornecedores** e **Pedidos**) e a análise (**Curva ABC**, **Previsão** e **Reposição**).
+
+## Como funciona
+
+| 1. Estoque | 2. Saída rápida | 3. Pedidos e fornecedores | 4. Inteligência | 5. Reposição |
+|:---:|:---:|:---:|:---:|:---:|
+| Busca, categorias personalizadas, filtro múltiplo, curva ABC, cadastro, edição e barras de saldo | Busca por nome ou ID, carrinho, descontos em R$ ou %, pagamento, parcelas e comprovante 58/80 mm | Cadastro de fornecedores com telefone e e-mail, vínculo por ID e pedidos com rascunho, confirmação e recebimento | Previsão de 7 dias com gráfico consolidado ou por produto e ranking da Curva ABC por faturamento | Simulação de prazo e estoque de reserva, seleção de itens e custo estimado de compra |
+
+A interface foi construída em HTML, CSS e JavaScript puros (sem frameworks nem dependências externas), com tema claro e escuro, exportação CSV, menu móvel e navegação por teclado.
+
+## Como abrir e testar
+
+Requer **Node.js 20 ou superior** (não é necessário rodar `npm install`):
 
 ```powershell
 npm start
 ```
 
-Abra http://localhost:3000. Não é necessário executar npm install. Para desenvolvimento, npm run dev reinicia o servidor quando seu código muda; recarregue a página após editar os arquivos. Abrir index.html diretamente por file:// não é suportado por causa dos módulos JavaScript.
+Abra `http://localhost:3000` no navegador. Para desenvolvimento com reinício automático, use `npm run dev` (abrir `index.html` via `file://` não é suportado por causa dos módulos ES).
 
-## O que está disponível
-
-- Visão geral com saldo, valor a custo, demanda e alertas.
-- Estoque com busca, filtros independentes de categoria e ABC, cadastro, edição e detalhes.
-- Categoria Brinquedos nos produtos e filtros, com Hot Wheels reclassificado.
-- Fornecedores com nome, telefone e segmento, busca, cadastro, edição e vínculo por ID aos produtos.
-- Previsão consolidada ou por produto para sete dias, gráfico e saldo diário projetado.
-- Curva ABC com participação no faturamento e ranking de produtos.
-- Reposição com simulação de prazo e reserva, seleção de produtos e custo estimado.
-- Pedidos com rascunho, confirmação, cancelamento e recebimento integral na demonstração.
-- Vendas com faturamento e volume dos últimos 30 dias disponíveis.
-- Saída rápida com busca por nome ou ID, lista do cliente, quantidades, descontos em reais ou porcentagem por item e na compra, pagamento e parcelas no crédito.
-- Compras completas no histórico e comprovante não fiscal para bobinas de 58 ou 80 mm, com impressão pelo navegador.
-
-Na apresentação, finalizar uma venda atualiza apenas o estoque e o histórico desta demonstração, salvos neste navegador. Não exige PHP ou MySQL e não envia vendas ao projeto completo. Restaurar a demonstração também remove as compras de teste.
-- Exportação CSV nas telas de dados; tema claro/escuro, menu móvel e navegação por teclado.
-
-## Limites desta entrega
-
-A interface inicia em modo de demonstração claramente identificado. Catálogo e saldo inicial vêm da base de referência; histórico e projeções são sintéticos. O modelo Python não foi executado e a página não apresenta métricas fictícias de precisão.
-
-Alterações da prévia ficam neste navegador até a restauração explícita da demonstração ou limpeza do armazenamento. Em Pedidos, Restaurar demonstração limpa os pedidos e restaura o catálogo inicial. Não existe gravação em MySQL, envio a fornecedores ou execução PHP neste servidor.
-
-A leitura de uma API futura está preparada e documentada em INTEGRACAO.md. O modo API é somente consulta nesta etapa. Arquivos legados permanecem no projeto; a página principal carrega os módulos de interface em `public/javascripts/app.mjs`.
-
-## Verificação
+Para rodar a suíte automatizada (**24 testes** cobrindo categorias, descontos, saída rápida, curva ABC, reposição, fornecedores e integridade da demonstração):
 
 ```powershell
 npm test
 ```
 
-Onze testes verificam ABC, planejamento, entradas pendentes, ausência de previsões, validação de dados e integridade da demonstração, migração e validação de fornecedores. O fluxo de pedidos e a edição com filtro foram verificados na interface do navegador.
+## Situação do projeto
+
+O StockOS abre em **modo de demonstração** claramente identificado. O catálogo inicial vem da base de referência, enquanto histórico, projeções e vendas de teste são locais e salvos apenas no navegador — sem exigir PHP, MySQL ou execução do modelo Python nesta etapa, e sem exibir métricas fictícias de precisão.
+
+Em **Pedidos**, a opção **Restaurar demonstração** limpa os testes e volta ao catálogo inicial. A integração de leitura com uma API futura já está preparada e documentada em [INTEGRACAO.md](INTEGRACAO.md).
+
+## Equipe
+
+- Lucas Lima (`LucasLn7`): desenvolvimento, API PHP e banco de dados
+- Thiago Almeida (`ThiagoAlmeida011`): interface v2, saída rápida, testes e documentação
+
+## Licença
+
+Distribuído sob a licença **ISC**, conforme [package.json](package.json).
