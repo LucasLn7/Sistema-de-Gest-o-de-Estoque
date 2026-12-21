@@ -39,13 +39,15 @@ npm test
 
 O StockOS abre em **modo de demonstração** claramente identificado. O catálogo inicial vem da base de referência, enquanto histórico, projeções e vendas de teste são locais e salvos apenas no navegador — sem exigir PHP, MySQL ou execução do modelo Python nesta etapa, e sem exibir métricas fictícias de precisão.
 
-Em **Pedidos**, a opção **Restaurar demonstração** limpa os testes e volta ao catálogo inicial. A integração de leitura com uma API futura já está preparada e documentada em [INTEGRACAO.md](INTEGRACAO.md).
+Em **Pedidos**, a opção **Restaurar demonstração** limpa os testes e volta ao catálogo inicial. O back-end, a API de produção e o banco de dados são privados e não fazem parte deste repositório.
 
 ## Equipe
 
 - Lucas Lima (`LucasLn7`): desenvolvimento, API PHP e banco de dados
 - Thiago Almeida (`ThiagoAlmeida011`): interface v2, saída rápida, testes e documentação
 
-## Licença
+## Direitos
 
-Distribuído sob a licença **ISC**, conforme [package.json](package.json).
+© 2026 StockOS (Lucas Lima e Thiago Almeida). Todos os direitos reservados.
+
+Este repositório contém apenas a versão de demonstração e teste do sistema. O código de produção, a API e o banco de dados são privados. Nenhuma licença de uso ou cópia é concedida sem autorização prévia da equipe.
